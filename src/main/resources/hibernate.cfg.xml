@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+
+    <session-factory>
+
+        <!-- Database Connection -->
+
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/hotel_management_system
+        </property>
+
+        <property name="hibernate.connection.username">
+            root
+        </property>
+
+        <property name="hibernate.connection.password">
+            root
+        </property>
+
+        <!-- MySQL Dialect -->
+
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <!-- Show Queries -->
+
+        <property name="hibernate.show_sql">
+            true
+        </property>
+
+        <property name="hibernate.format_sql">
+            true
+        </property>
+
+        <!-- Auto Table Creation -->
+
+        <property name="hibernate.hbm2ddl.auto">
+            update
+        </property>
+
+        <!-- Entity Registration -->
+
+        <mapping class="com.hotelmanagement.model.entity.User"/>
+        <mapping class="com.hotelmanagement.model.entity.Customer"/>
+        <mapping class="com.hotelmanagement.model.entity.Room"/>
+        <mapping class="com.hotelmanagement.model.entity.Booking"/>
+        <mapping class="com.hotelmanagement.model.entity.Payment"/>
+
+    </session-factory>
+
+</hibernate-configuration>
